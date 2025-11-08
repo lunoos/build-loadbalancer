@@ -1,0 +1,3 @@
+com\learningsystemdesign\loadbalancer\backend\BackendTest.class
+com\learningsystemdesign\loadbalancer\backend\BackendManagerTest.class
+com\learningsystemdesign\loadbalancer\config\LoadBalancerConfigTest.class

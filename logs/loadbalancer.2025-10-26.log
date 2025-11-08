@@ -1,0 +1,4 @@
+23:13:36.275 [Thread-1] INFO  c.l.loadbalancer.LoadBalancerMain - Shutdown signal received
+23:13:36.288 [Thread-1] INFO  c.l.l.server.LoadBalancerServer - Stopping load balancer...
+23:13:46.401 [Thread-1] INFO  c.l.loadbalancer.proxy.HttpForwarder - HttpForwarder closed
+23:13:46.403 [Thread-1] INFO  c.l.l.server.LoadBalancerServer - Load balancer stopped gracefully
