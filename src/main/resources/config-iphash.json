@@ -1,0 +1,32 @@
+{
+  "port": 8080,
+  "loadBalancingAlgorithm": "IP_HASH",
+  "_comment": "This config demonstrates IP Hash algorithm for session affinity",
+  "_explanation": "Same client IP will always route to the same backend server",
+  "connectionTimeout": 5000,
+  "socketTimeout": 30000,
+  "healthCheck": {
+    "intervalSeconds": 10,
+    "timeoutMilliseconds": 2000,
+    "path": "/health",
+    "unhealthyThreshold": 3,
+    "healthyThreshold": 2
+  },
+  "backends": [
+    {
+      "host": "localhost",
+      "port": 9090,
+      "weight": 1
+    },
+    {
+      "host": "localhost",
+      "port": 9091,
+      "weight": 1
+    },
+    {
+      "host": "localhost",
+      "port": 9092,
+      "weight": 1
+    }
+  ]
+}

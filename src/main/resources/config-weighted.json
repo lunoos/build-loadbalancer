@@ -1,0 +1,35 @@
+{
+  "port": 8080,
+  "loadBalancingAlgorithm": "WEIGHTED_ROUND_ROBIN",
+  "_comment": "This config demonstrates Weighted Round-Robin algorithm",
+  "_explanation": "Backend 9090 (weight=3) will get 3x more requests than 9092 (weight=1)",
+  "connectionTimeout": 5000,
+  "socketTimeout": 30000,
+  "healthCheck": {
+    "intervalSeconds": 10,
+    "timeoutMilliseconds": 2000,
+    "path": "/health",
+    "unhealthyThreshold": 3,
+    "healthyThreshold": 2
+  },
+  "backends": [
+    {
+      "host": "localhost",
+      "port": 9090,
+      "weight": 3,
+      "_comment": "High-capacity server - gets 3x requests"
+    },
+    {
+      "host": "localhost",
+      "port": 9091,
+      "weight": 2,
+      "_comment": "Medium-capacity server - gets 2x requests"
+    },
+    {
+      "host": "localhost",
+      "port": 9092,
+      "weight": 1,
+      "_comment": "Low-capacity server - gets 1x requests"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "port": 8080,
+  "loadBalancingAlgorithm": "CONSISTENT_HASH",
+  "_comment": "This config demonstrates Consistent Hashing algorithm",
+  "_explanation": "Minimizes session redistribution when backends are added or removed. Uses hash ring with 150 virtual nodes per backend for even distribution.",
+  "connectionTimeout": 5000,
+  "socketTimeout": 30000,
+  "healthCheck": {
+    "intervalSeconds": 10,
+    "timeoutMilliseconds": 2000,
+    "path": "/health",
+    "unhealthyThreshold": 3,
+    "healthyThreshold": 2
+  },
+  "backends": [
+    {
+      "host": "localhost",
+      "port": 9090,
+      "weight": 1
+    },
+    {
+      "host": "localhost",
+      "port": 9091,
+      "weight": 1
+    },
+    {
+      "host": "localhost",
+      "port": 9092,
+      "weight": 1
+    }
+  ]
+}

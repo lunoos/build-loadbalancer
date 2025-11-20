@@ -1,5 +1,6 @@
 package com.learningsystemdesign.loadbalancer.config;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,6 +15,7 @@ import java.util.List;
  * Key Learning: Separation of concerns - configuration vs implementation.
  * In production systems, configuration should be external and reloadable.
  */
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class LoadBalancerConfig {
     private static final Logger logger = LoggerFactory.getLogger(LoadBalancerConfig.class);
     
@@ -24,6 +26,7 @@ public class LoadBalancerConfig {
     private String loadBalancingAlgorithm = "ROUND_ROBIN"; // For future phases
     private HealthCheckConfig healthCheck; // Phase 3: Health check configuration
     
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class BackendConfig {
         private String host;
         private int port;
@@ -59,6 +62,7 @@ public class LoadBalancerConfig {
      * - Timeout values: too short (false positives) vs too long (slow detection)
      * - Thresholds: how many failures before unhealthy? How many successes before healthy?
      */
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class HealthCheckConfig {
         private int intervalSeconds = 10; // How often to check (seconds)
         private int timeoutMilliseconds = 2000; // Health check timeout (ms)
