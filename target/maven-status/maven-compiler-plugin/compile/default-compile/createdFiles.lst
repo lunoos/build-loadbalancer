@@ -1,4 +1,5 @@
 com\learningsystemdesign\loadbalancer\test\SimpleBackendServer.class
+com\learningsystemdesign\loadbalancer\backend\ConsistentHashRing.class
 com\learningsystemdesign\loadbalancer\health\HealthChecker.class
 com\learningsystemdesign\loadbalancer\LoadBalancerMain.class
 com\learningsystemdesign\loadbalancer\server\LoadBalancerServer.class
@@ -7,5 +8,6 @@ com\learningsystemdesign\loadbalancer\config\LoadBalancerConfig$BackendConfig.cl
 com\learningsystemdesign\loadbalancer\backend\Backend.class
 com\learningsystemdesign\loadbalancer\config\LoadBalancerConfig.class
 com\learningsystemdesign\loadbalancer\config\LoadBalancerConfig$HealthCheckConfig.class
+com\learningsystemdesign\loadbalancer\proxy\HttpForwarder$1.class
 com\learningsystemdesign\loadbalancer\proxy\HttpForwarder.class
 com\learningsystemdesign\loadbalancer\server\RequestHandler.class

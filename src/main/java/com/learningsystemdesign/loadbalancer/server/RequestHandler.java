@@ -79,7 +79,8 @@ public class RequestHandler implements HttpHandler {
             }
             
             // Select backend using load balancing algorithm
-            Backend backend = backendManager.selectBackend();
+            // Phase 4: Pass client IP for IP_HASH algorithm
+            Backend backend = backendManager.selectBackend(clientIp);
             
             if (backend == null) {
                 // No healthy backends available
@@ -123,6 +124,7 @@ public class RequestHandler implements HttpHandler {
     
     /**
      * Handle stats endpoint.
+     * Phase 5: Added connection pool statistics.
      * Phase 8 will make this much more comprehensive.
      */
     private void handleStats(HttpExchange exchange) throws IOException {
@@ -130,6 +132,10 @@ public class RequestHandler implements HttpHandler {
         stats.append("=== Load Balancer Statistics ===\n\n");
         stats.append(String.format("Total Backends: %d\n", backendManager.getBackendCount()));
         stats.append(String.format("Healthy Backends: %d\n\n", backendManager.getHealthyBackendCount()));
+        
+        // Phase 5: Connection pool statistics
+        stats.append("Connection Pool:\n");
+        stats.append("  ").append(httpForwarder.getConnectionPoolStats()).append("\n\n");
         
         stats.append("Backend Details:\n");
         for (Backend backend : backendManager.getAllBackends()) {

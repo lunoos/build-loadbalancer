@@ -1,6 +1,7 @@
 {
   "port": 8080,
   "loadBalancingAlgorithm": "ROUND_ROBIN",
+  "_comment": "Available algorithms: ROUND_ROBIN, WEIGHTED_ROUND_ROBIN, LEAST_CONNECTIONS, RANDOM, IP_HASH, CONSISTENT_HASH",
   "connectionTimeout": 5000,
   "socketTimeout": 30000,
   "healthCheck": {
